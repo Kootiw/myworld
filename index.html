@@ -251,6 +251,8 @@ li.done .chk{background:var(--sun);border-color:var(--sun)}li.done .chk svg{opac
 
 body.film .hud,body.film .dock,body.film #sheet,body.film .menu,body.film #ledger,body.film #letters,body.film #toast{opacity:0!important;pointer-events:none!important}
 body.film.nolabels #labels{opacity:0}
+body.cap:not(.capui) .hud,body.cap:not(.capui) .dock,body.cap:not(.capui) #sheet,body.cap:not(.capui) .menu,body.cap:not(.capui) #ledger,body.cap:not(.capui) #letters,body.cap:not(.capui) #toast,body.cap #intro,body.cap #chapter,body.cap #filmExit,body.cap #caption,body.cap #fail{display:none!important}
+body.cap:not(.caplabels) #labels{display:none!important}body.cap *{transition:none!important;animation:none!important}
 #filmExit{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:20;opacity:0;transition:opacity 300ms ease;pointer-events:none}
 body.film #filmExit{pointer-events:auto}
 body.film.peek #filmExit{opacity:.9}
