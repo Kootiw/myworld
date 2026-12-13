@@ -85,3 +85,62 @@ test('the hooks: a session in a new repository builds its house, and its chat is
   assert.equal(quiet.code, 0);
   assert.equal(quiet.out.trim(), '', 'a folder outside any repository gets no house and no note');
 });
+
+function hookRepo(name) {
+  const repo = path.join(tempDir(), name);
+  fs.mkdirSync(repo);
+  git(repo, 'init', '-q');
+  git(repo, 'commit', '-q', '--allow-empty', '-m', 'start');
+  return repo;
+}
+
+test('hook session state is kept in the user’s world folder, never in the shared temp folder', () => {
+  const home = tempDir();
+  const tmp = tempDir();
+  const repo = hookRepo('state-repo');
+  const sid = 'state-' + process.pid + '-' + Date.now();
+  const env = { TMPDIR: tmp, TEMP: tmp, TMP: tmp };
+  const start = cli(['hook', 'session-start'], { home, cwd: repo, env, input: JSON.stringify({ session_id: sid, cwd: repo }) });
+  assert.equal(start.code, 0, start.err);
+  const file = path.join(home, 'sessions', sid + '.json');
+  assert.ok(fs.existsSync(file), 'the state is in the world folder');
+  assert.equal(fs.existsSync(path.join(tmp, 'myworld-sessions')), false, 'nothing in the shared temp folder');
+  if (process.platform !== 'win32') {
+    assert.equal(fs.statSync(path.join(home, 'sessions')).mode & 0o777, 0o700);
+    assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+  }
+});
+
+test('the hooks never write through a link planted where their state goes', { skip: process.platform === 'win32' }, () => {
+  const repo = hookRepo('link-repo');
+  const sentinel = path.join(tempDir(), 'precious.txt');
+  fs.writeFileSync(sentinel, 'keep me');
+  const sid = 'link-' + process.pid + '-' + Date.now();
+  const tr = path.join(tempDir(), 't.jsonl');
+  transcript(tr, { sessionId: sid, cwd: repo, prompts: ['A private plan'] });
+  const run = (home, env = {}, id = sid) => {
+    cli(['hook', 'session-start'], { home, cwd: repo, env, input: JSON.stringify({ session_id: id, cwd: repo }) });
+    cli(['hook', 'stop'], { home, cwd: repo, env, input: JSON.stringify({ session_id: id, cwd: repo, transcript_path: tr }) });
+  };
+
+  // the reported attack: another user plants <tmp>/myworld-sessions/<session>.json as a link to the victim's file
+  const tmp = tempDir();
+  fs.mkdirSync(path.join(tmp, 'myworld-sessions'));
+  fs.symlinkSync(sentinel, path.join(tmp, 'myworld-sessions', sid + '.json'));
+  run(tempDir(), { TMPDIR: tmp, TEMP: tmp, TMP: tmp });
+  assert.equal(fs.readFileSync(sentinel, 'utf8'), 'keep me', 'the shared temp folder is not used');
+
+  // a link inside the user's own state folder is replaced, not followed
+  const home = tempDir();
+  fs.mkdirSync(path.join(home, 'sessions'), { mode: 0o700 });
+  fs.symlinkSync(sentinel, path.join(home, 'sessions', sid + '.json'));
+  run(home);
+  assert.equal(fs.readFileSync(sentinel, 'utf8'), 'keep me', 'a planted link is not followed');
+
+  // a state folder that is itself a link to somewhere else is not used at all
+  const home2 = tempDir();
+  const elsewhere = tempDir();
+  fs.symlinkSync(elsewhere, path.join(home2, 'sessions'));
+  run(home2, {}, sid + '-b');
+  assert.deepEqual(fs.readdirSync(elsewhere), []);
+});

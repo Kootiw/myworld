@@ -11,35 +11,81 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { openWorld } from './world.js';
+import { worldHome } from './config.js';
 import { gitRoot, originRepo, headSha, branchName, commitsSince } from './git.js';
 import { summarize } from './transcript.js';
 
-const STATE_DIR = path.join(os.tmpdir(), 'myworld-sessions');
-const stateFile = (sid) => path.join(STATE_DIR, String(sid).replace(/[^\w.-]/g, '_') + '.json');
+/**
+ * Each session's small state (its house, first prompt and starting commit) lives in the user's own world folder
+ * (~/.myworld/sessions, mode 700), never in the shared temp folder, where another user of the computer could
+ * plant links or read prompts. A planted link is never followed: reads refuse links, writes go through a new
+ * temp file and a rename.
+ */
+const stateDir = () => path.join(worldHome(), 'sessions');
+const stateFile = (sid) => path.join(stateDir(), String(sid).replace(/[^\w.-]/g, '_').slice(0, 200) + '.json');
+const NOFOLLOW = fs.constants.O_NOFOLLOW || 0;
+
+/** The state folder, made if needed; null when it is not a real folder of this user (nothing is kept then). */
+function privateStateDir() {
+  const dir = stateDir();
+  try {
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+    const st = fs.lstatSync(dir);
+    if (!st.isDirectory()) return null; // a link or a file
+    if (typeof process.getuid === 'function' && st.uid !== process.getuid()) return null;
+    if (process.platform !== 'win32' && st.mode & 0o077) fs.chmodSync(dir, 0o700);
+    return dir;
+  } catch {
+    return null;
+  }
+}
+
+/** Only the fields the hooks keep, with the types they expect. */
+function cleanState(st) {
+  const out = {};
+  if (!st || typeof st !== 'object') return out;
+  for (const k of ['house', 'head', 'root', 'prompt']) if (typeof st[k] === 'string') out[k] = st[k];
+  if (Number.isFinite(st.started)) out.started = st.started;
+  return out;
+}
 
 function readState(sid) {
+  if (!privateStateDir()) return {};
+  let fd;
   try {
-    return JSON.parse(fs.readFileSync(stateFile(sid), 'utf8'));
+    fd = fs.openSync(stateFile(sid), fs.constants.O_RDONLY | NOFOLLOW);
+    return cleanState(JSON.parse(fs.readFileSync(fd, 'utf8')));
   } catch {
     return {};
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
   }
 }
 
 function writeState(sid, st) {
+  if (!privateStateDir()) return;
+  const file = stateFile(sid);
+  const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
   try {
-    fs.mkdirSync(STATE_DIR, { recursive: true, mode: 0o700 });
-    fs.writeFileSync(stateFile(sid), JSON.stringify(st), { mode: 0o600 });
+    fs.writeFileSync(tmp, JSON.stringify(cleanState(st)), { mode: 0o600, flag: 'wx' }); // a new file, never through a link
+    fs.renameSync(tmp, file); // replaces whatever has that name without following it
   } catch {
-    /* only a cache */
+    try {
+      fs.unlinkSync(tmp);
+    } catch {
+      /* only a cache */
+    }
   }
 }
 
 function sweepStates() {
+  const dir = privateStateDir();
+  if (!dir) return;
   try {
     const old = Date.now() - 14 * 86400000;
-    for (const f of fs.readdirSync(STATE_DIR)) {
-      const p = path.join(STATE_DIR, f);
-      if (fs.statSync(p).mtimeMs < old) fs.unlinkSync(p);
+    for (const f of fs.readdirSync(dir)) {
+      const p = path.join(dir, f);
+      if (fs.lstatSync(p).mtimeMs < old) fs.unlinkSync(p);
     }
   } catch {
     /* nothing to sweep */
