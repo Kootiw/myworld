@@ -1,0 +1,4 @@
+*
+!plugin/server
+!plugin/web
+plugin/server/test

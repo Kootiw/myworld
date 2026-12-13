@@ -1,0 +1,1541 @@
+[
+ {
+  "id": "isfahan",
+  "name": "Isfahan",
+  "region": "Persia",
+  "year": "1620",
+  "era": "Safavid",
+  "art": "Persian miniature",
+  "group": "Persia and the Arab world",
+  "blurb": "A garden town painted like a Persian miniature: courtyard houses, turquoise domes and cypress-lined canals under a gold-leaf sky.",
+  "credit": "After Mir Sayyid Ali’s Nighttime in a City (c. 1540) and the Chehel Sotun murals",
+  "agents": {
+   "vazir": [
+    "Vazir",
+    "وزیر"
+   ],
+   "hakim": [
+    "Hakim",
+    "حکیم"
+   ],
+   "mostowfi": [
+    "Mostowfi",
+    "مستوفی"
+   ],
+   "rayzan": [
+    "Rayzan",
+    "رایزن"
+   ],
+   "rahyab": [
+    "Rahyab",
+    "رهیاب"
+   ],
+   "mirza": [
+    "Mirza",
+    "میرزا"
+   ],
+   "naqqash": [
+    "Naqqash",
+    "نقاش"
+   ],
+   "pardeh": [
+    "Pardeh-khan",
+    "پرده‌خوان"
+   ],
+   "chapar": [
+    "Chapar",
+    "چاپار"
+   ],
+   "memar": [
+    "Me’mar",
+    "معمار"
+   ],
+   "mohtaseb": [
+    "Mohtaseb",
+    "محتسب"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "Town Hall",
+    "تالار شهر"
+   ],
+   "treasury": [
+    "Treasury",
+    "خزانه"
+   ],
+   "guild": [
+    "Guild Hall",
+    "سرای اصناف"
+   ]
+  },
+  "people": {
+   "me": [
+    "Dara",
+    "دارا"
+   ],
+   "partner": [
+    "Shirin",
+    "شیرین"
+   ]
+  }
+ },
+ {
+  "id": "baghdad",
+  "name": "Baghdad",
+  "region": "Abbasid Caliphate",
+  "year": "830",
+  "era": "Golden Age",
+  "art": "Abbasid manuscript",
+  "group": "Persia and the Arab world",
+  "blurb": "The round city of the House of Wisdom: brick courtyards, a green dome, the caliph’s silver tree with its singing birds and palm groves along the Tigris.",
+  "credit": "After Yahya al-Wasiti’s Maqamat al-Hariri (Baghdad, 1237)",
+  "agents": {
+   "vazir": [
+    "Wazir",
+    "وزير"
+   ],
+   "hakim": [
+    "Hakim",
+    "حكيم"
+   ],
+   "mostowfi": [
+    "Khazin",
+    "خازن"
+   ],
+   "rayzan": [
+    "Mushir",
+    "مشير"
+   ],
+   "rahyab": [
+    "Dalil",
+    "دليل"
+   ],
+   "mirza": [
+    "Katib",
+    "كاتب"
+   ],
+   "naqqash": [
+    "Rassam",
+    "رسّام"
+   ],
+   "pardeh": [
+    "Hakawati",
+    "حكواتي"
+   ],
+   "chapar": [
+    "Barid",
+    "بريد"
+   ],
+   "memar": [
+    "Muhandis",
+    "مهندس"
+   ],
+   "mohtaseb": [
+    "Muhtasib",
+    "محتسب"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Diwan",
+    "الديوان"
+   ],
+   "treasury": [
+    "Bayt al-Mal",
+    "بيت المال"
+   ],
+   "guild": [
+    "House of Crafts",
+    "دار الحرف"
+   ]
+  },
+  "people": {
+   "me": [
+    "Yusuf",
+    "يوسف"
+   ],
+   "partner": [
+    "Layla",
+    "ليلى"
+   ]
+  }
+ },
+ {
+  "id": "granada",
+  "name": "Granada",
+  "region": "Al-Andalus",
+  "year": "1380",
+  "era": "Nasrid",
+  "art": "Andalusian stucco",
+  "group": "Persia and the Arab world",
+  "blurb": "A red-walled palace town under the snowy Sierra: arcaded courts, long reflecting pools, cypress and orange trees.",
+  "credit": "After the painted ceilings of the Hall of the Kings, Alhambra (late 14th century)",
+  "agents": {
+   "vazir": [
+    "Hajib",
+    "حاجب"
+   ],
+   "hakim": [
+    "Faylasuf",
+    "فيلسوف"
+   ],
+   "mostowfi": [
+    "Mushrif",
+    "مشرف"
+   ],
+   "rayzan": [
+    "Qa’id",
+    "قائد"
+   ],
+   "rahyab": [
+    "Rahhal",
+    "رحّال"
+   ],
+   "mirza": [
+    "Sha’ir",
+    "شاعر"
+   ],
+   "naqqash": [
+    "Zakhrafi",
+    "زخرفي"
+   ],
+   "pardeh": [
+    "Rawi",
+    "راوي"
+   ],
+   "chapar": [
+    "Safir",
+    "سفير"
+   ],
+   "memar": [
+    "Banna",
+    "بنّاء"
+   ],
+   "mohtaseb": [
+    "Muhtasib",
+    "محتسب"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Mexuar",
+    "المشور"
+   ],
+   "treasury": [
+    "The Mint",
+    "دار السكة"
+   ],
+   "guild": [
+    "The Funduq",
+    "الفندق"
+   ]
+  },
+  "people": {
+   "me": [
+    "Omar",
+    "عمر"
+   ],
+   "partner": [
+    "Zahra",
+    "زهراء"
+   ]
+  }
+ },
+ {
+  "id": "changan",
+  "name": "Chang’an",
+  "region": "Tang China",
+  "year": "750",
+  "era": "Tang dynasty",
+  "art": "Ink and colour on silk",
+  "group": "China and Japan",
+  "blurb": "The Tang capital in ink and silk: walled wards, broad grey-tiled halls, a brick pagoda, a drum tower and willows along wide earth avenues.",
+  "credit": "After the Tang murals of the Mogao Caves, Dunhuang (8th century)",
+  "agents": {
+   "vazir": [
+    "Zaixiang",
+    "宰相"
+   ],
+   "hakim": [
+    "Taishi",
+    "太師"
+   ],
+   "mostowfi": [
+    "Hubu",
+    "戶部"
+   ],
+   "rayzan": [
+    "Junshi",
+    "軍師"
+   ],
+   "rahyab": [
+    "Tanzi",
+    "探子"
+   ],
+   "mirza": [
+    "Hanlin",
+    "翰林"
+   ],
+   "naqqash": [
+    "Huashi",
+    "畫師"
+   ],
+   "pardeh": [
+    "Liyuan",
+    "梨園"
+   ],
+   "chapar": [
+    "Yishi",
+    "驛使"
+   ],
+   "memar": [
+    "Jiangzuo",
+    "將作"
+   ],
+   "mohtaseb": [
+    "Yushi",
+    "御史"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Yamen",
+    "衙門"
+   ],
+   "treasury": [
+    "Great Granary",
+    "太倉"
+   ],
+   "guild": [
+    "Guild Hall",
+    "行會"
+   ]
+  },
+  "people": {
+   "me": [
+    "Wei",
+    "偉"
+   ],
+   "partner": [
+    "Lan",
+    "蘭"
+   ]
+  }
+ },
+ {
+  "id": "ming",
+  "name": "Beijing",
+  "region": "Ming China",
+  "year": "1520",
+  "era": "Ming dynasty",
+  "art": "Court painting",
+  "group": "China and Japan",
+  "blurb": "The capital in grey brick and vermilion: courtyard houses under grey tile, one hall in imperial yellow, painted pailou over the crossing and the city wall beyond.",
+  "credit": "After the Ming court scrolls Departure Herald and Return Clearing (16th century)",
+  "agents": {
+   "vazir": [
+    "Shoufu",
+    "首輔"
+   ],
+   "hakim": [
+    "Taifu",
+    "太傅"
+   ],
+   "mostowfi": [
+    "Shangshu",
+    "尚書"
+   ],
+   "rayzan": [
+    "Moushi",
+    "謀士"
+   ],
+   "rahyab": [
+    "Jinyi",
+    "錦衣"
+   ],
+   "mirza": [
+    "Xueshi",
+    "學士"
+   ],
+   "naqqash": [
+    "Gongbi",
+    "工筆"
+   ],
+   "pardeh": [
+    "Kunqu",
+    "崑曲"
+   ],
+   "chapar": [
+    "Tongshi",
+    "通事"
+   ],
+   "memar": [
+    "Gongbu",
+    "工部"
+   ],
+   "mohtaseb": [
+    "Yushi",
+    "御史"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "Hall of Harmony",
+    "太和殿"
+   ],
+   "treasury": [
+    "Inner Treasury",
+    "內庫"
+   ],
+   "guild": [
+    "Huiguan",
+    "會館"
+   ]
+  },
+  "people": {
+   "me": [
+    "Ming",
+    "明"
+   ],
+   "partner": [
+    "Yue",
+    "月"
+   ]
+  }
+ },
+ {
+  "id": "heian",
+  "name": "Heian-kyō",
+  "region": "Japan",
+  "year": "1020",
+  "era": "Heian period",
+  "art": "Yamato-e scroll",
+  "group": "China and Japan",
+  "blurb": "The court capital as a picture scroll: vermilion halls with cypress-bark roofs, garden ponds, torii and drifting gold clouds.",
+  "credit": "After the Genji Monogatari Emaki (c. 1120–40)",
+  "agents": {
+   "vazir": [
+    "Kanpaku",
+    "関白"
+   ],
+   "hakim": [
+    "Onmyōji",
+    "陰陽師"
+   ],
+   "mostowfi": [
+    "Ōkura",
+    "大蔵"
+   ],
+   "rayzan": [
+    "Sangi",
+    "参議"
+   ],
+   "rahyab": [
+    "Monomi",
+    "物見"
+   ],
+   "mirza": [
+    "Bunjin",
+    "文人"
+   ],
+   "naqqash": [
+    "Eshi",
+    "絵師"
+   ],
+   "pardeh": [
+    "Biwa-hōshi",
+    "琵琶法師"
+   ],
+   "chapar": [
+    "Tsukai",
+    "使"
+   ],
+   "memar": [
+    "Daiku",
+    "大工"
+   ],
+   "mohtaseb": [
+    "Kebiishi",
+    "検非違使"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "Daigoku-den",
+    "大極殿"
+   ],
+   "treasury": [
+    "Ōkura",
+    "大蔵"
+   ],
+   "guild": [
+    "The Za",
+    "座"
+   ]
+  },
+  "people": {
+   "me": [
+    "Michi",
+    "道"
+   ],
+   "partner": [
+    "Sei",
+    "清"
+   ]
+  }
+ },
+ {
+  "id": "edo",
+  "name": "Edo",
+  "region": "Japan",
+  "year": "1832",
+  "era": "Edo period",
+  "art": "Ukiyo-e print",
+  "group": "China and Japan",
+  "blurb": "A city of canals in ukiyo-e blues: black-tiled shops, white storehouses, a fire-watch tower, cherry trees and Mount Fuji far off over the plain.",
+  "credit": "After Utagawa Hiroshige, One Hundred Famous Views of Edo (1856–59)",
+  "agents": {
+   "vazir": [
+    "Karō",
+    "家老"
+   ],
+   "hakim": [
+    "Gunshi",
+    "軍師"
+   ],
+   "mostowfi": [
+    "Kanjō",
+    "勘定奉行"
+   ],
+   "rayzan": [
+    "Rōjū",
+    "老中"
+   ],
+   "rahyab": [
+    "Onmitsu",
+    "隠密"
+   ],
+   "mirza": [
+    "Gesakusha",
+    "戯作者"
+   ],
+   "naqqash": [
+    "Eshi",
+    "絵師"
+   ],
+   "pardeh": [
+    "Kōdanshi",
+    "講談師"
+   ],
+   "chapar": [
+    "Hikyaku",
+    "飛脚"
+   ],
+   "memar": [
+    "Tōryō",
+    "棟梁"
+   ],
+   "mohtaseb": [
+    "Metsuke",
+    "目付"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "Bugyō-sho",
+    "町奉行所"
+   ],
+   "treasury": [
+    "Kinza",
+    "金座"
+   ],
+   "guild": [
+    "Kabunakama",
+    "株仲間"
+   ]
+  },
+  "people": {
+   "me": [
+    "Kenji",
+    "健司"
+   ],
+   "partner": [
+    "Hana",
+    "花"
+   ]
+  }
+ },
+ {
+  "id": "rome",
+  "name": "Rome",
+  "region": "Roman Empire",
+  "year": "126",
+  "era": "Imperial Rome",
+  "art": "Pompeian fresco",
+  "group": "Europe and Russia",
+  "blurb": "An imperial city in fresco colours: villas round atrium pools, the Pantheon, Trajan’s Column, an amphitheatre and an aqueduct over the hills.",
+  "credit": "After the frescoes of Pompeii and Boscoreale (1st century BC to AD 79)",
+  "agents": {
+   "vazir": [
+    "Praefectus",
+    "PRAEFECTVS"
+   ],
+   "hakim": [
+    "Augur",
+    "AVGVR"
+   ],
+   "mostowfi": [
+    "Quaestor",
+    "QVAESTOR"
+   ],
+   "rayzan": [
+    "Legatus",
+    "LEGATVS"
+   ],
+   "rahyab": [
+    "Explorator",
+    "EXPLORATOR"
+   ],
+   "mirza": [
+    "Scriba",
+    "SCRIBA"
+   ],
+   "naqqash": [
+    "Pictor",
+    "PICTOR"
+   ],
+   "pardeh": [
+    "Histrio",
+    "HISTRIO"
+   ],
+   "chapar": [
+    "Nuntius",
+    "NVNTIVS"
+   ],
+   "memar": [
+    "Architectus",
+    "ARCHITECTVS"
+   ],
+   "mohtaseb": [
+    "Censor",
+    "CENSOR"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Pantheon",
+    "PANTHEVM"
+   ],
+   "treasury": [
+    "Aerarium",
+    "AERARIVM"
+   ],
+   "guild": [
+    "Collegium",
+    "COLLEGIVM"
+   ]
+  },
+  "people": {
+   "me": [
+    "Lucius",
+    "LVCIVS"
+   ],
+   "partner": [
+    "Julia",
+    "IVLIA"
+   ]
+  }
+ },
+ {
+  "id": "medieval",
+  "name": "Market Town",
+  "region": "Medieval Europe",
+  "year": "1350",
+  "era": "High Middle Ages",
+  "art": "Illuminated manuscript",
+  "group": "Europe and Russia",
+  "blurb": "A market town from a book of hours: half-timbered houses, a stone market cross, a castle on the hill, strip fields and a windmill.",
+  "credit": "After the Luttrell Psalter (c. 1325–40) and the Très Riches Heures (c. 1412–16)",
+  "agents": {
+   "vazir": [
+    "Steward",
+    "Senescallus"
+   ],
+   "hakim": [
+    "Alchemist",
+    "Alchemista"
+   ],
+   "mostowfi": [
+    "Chamberlain",
+    "Camerarius"
+   ],
+   "rayzan": [
+    "Marshal",
+    "Marescallus"
+   ],
+   "rahyab": [
+    "Ranger",
+    "Forestarius"
+   ],
+   "mirza": [
+    "Scribe",
+    "Scriba"
+   ],
+   "naqqash": [
+    "Illuminator",
+    "Illuminator"
+   ],
+   "pardeh": [
+    "Minstrel",
+    "Ministrallus"
+   ],
+   "chapar": [
+    "Herald",
+    "Heraldus"
+   ],
+   "memar": [
+    "Master Mason",
+    "Cementarius"
+   ],
+   "mohtaseb": [
+    "Bailiff",
+    "Ballivus"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Keep",
+    "Castellum"
+   ],
+   "treasury": [
+    "Exchequer",
+    "Scaccarium"
+   ],
+   "guild": [
+    "Guildhall",
+    "Gilda"
+   ]
+  },
+  "people": {
+   "me": [
+    "Edmund",
+    "Edmundus"
+   ],
+   "partner": [
+    "Matilda",
+    "Matildis"
+   ]
+  }
+ },
+ {
+  "id": "florence",
+  "name": "Florence",
+  "region": "Renaissance Italy",
+  "year": "1490",
+  "era": "Renaissance",
+  "art": "Tempera on panel",
+  "group": "Europe and Russia",
+  "blurb": "A Renaissance city in tempera: ochre palazzi with loggias, a red-tiled dome, a bell tower and cypress hills over the Arno.",
+  "credit": "After the Pianta della Catena (c. 1471–82) and Ghirlandaio’s Sassetti Chapel (1483–85)",
+  "agents": {
+   "vazir": [
+    "Gonfaloniere",
+    "Gonfaloniere"
+   ],
+   "hakim": [
+    "Maestro",
+    "Maestro"
+   ],
+   "mostowfi": [
+    "Banchiere",
+    "Banchiere"
+   ],
+   "rayzan": [
+    "Condottiere",
+    "Condottiere"
+   ],
+   "rahyab": [
+    "Esploratore",
+    "Esploratore"
+   ],
+   "mirza": [
+    "Umanista",
+    "Umanista"
+   ],
+   "naqqash": [
+    "Pittore",
+    "Pittore"
+   ],
+   "pardeh": [
+    "Commediante",
+    "Commediante"
+   ],
+   "chapar": [
+    "Ambasciatore",
+    "Ambasciatore"
+   ],
+   "memar": [
+    "Architetto",
+    "Architetto"
+   ],
+   "mohtaseb": [
+    "Podestà",
+    "Podestà"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Duomo",
+    "Il Duomo"
+   ],
+   "treasury": [
+    "La Zecca",
+    "La Zecca"
+   ],
+   "guild": [
+    "The Arti",
+    "Le Arti"
+   ]
+  },
+  "people": {
+   "me": [
+    "Lorenzo",
+    "Lorenzo"
+   ],
+   "partner": [
+    "Ginevra",
+    "Ginevra"
+   ]
+  }
+ },
+ {
+  "id": "muscovy",
+  "name": "Moscow",
+  "region": "Tsardom of Russia",
+  "year": "1650",
+  "era": "Muscovy",
+  "art": "Palekh lacquer",
+  "group": "Europe and Russia",
+  "blurb": "A winter Moscow in Palekh lacquer: onion domes in every colour, red kremlin towers, log houses and birches in the snow.",
+  "credit": "After the Book on the Election of the Tsar (1672–73) and Ivan Bilibin",
+  "agents": {
+   "vazir": [
+    "Boyar",
+    "Боярин"
+   ],
+   "hakim": [
+    "Starets",
+    "Старец"
+   ],
+   "mostowfi": [
+    "Kaznachey",
+    "Казначей"
+   ],
+   "rayzan": [
+    "Voevoda",
+    "Воевода"
+   ],
+   "rahyab": [
+    "Lazutchik",
+    "Лазутчик"
+   ],
+   "mirza": [
+    "Letopisets",
+    "Летописец"
+   ],
+   "naqqash": [
+    "Izograf",
+    "Изограф"
+   ],
+   "pardeh": [
+    "Skomorokh",
+    "Скоморох"
+   ],
+   "chapar": [
+    "Gonets",
+    "Гонец"
+   ],
+   "memar": [
+    "Zodchiy",
+    "Зодчий"
+   ],
+   "mohtaseb": [
+    "Dyak",
+    "Дьяк"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "Boyar Duma",
+    "Боярская дума"
+   ],
+   "treasury": [
+    "Kazna",
+    "Казна"
+   ],
+   "guild": [
+    "Gostiny Dvor",
+    "Гостиный двор"
+   ]
+  },
+  "people": {
+   "me": [
+    "Ivan",
+    "Иван"
+   ],
+   "partner": [
+    "Vasilisa",
+    "Василиса"
+   ]
+  }
+ },
+ {
+  "id": "petersburg",
+  "name": "St Petersburg",
+  "region": "Russian Empire",
+  "year": "1803",
+  "era": "Imperial",
+  "art": "Neoclassical watercolour",
+  "group": "Europe and Russia",
+  "blurb": "A city of canals and white nights: pastel palaces with white columns, golden needle spires and granite embankments.",
+  "credit": "After Fyodor Alekseyev (1794) and Benjamin Patersen (c. 1800)",
+  "agents": {
+   "vazir": [
+    "Kantsler",
+    "Канцлер"
+   ],
+   "hakim": [
+    "Akademik",
+    "Академик"
+   ],
+   "mostowfi": [
+    "Kaznachey",
+    "Казначей"
+   ],
+   "rayzan": [
+    "General",
+    "Генерал"
+   ],
+   "rahyab": [
+    "Razvedchik",
+    "Разведчик"
+   ],
+   "mirza": [
+    "Poet",
+    "Поэт"
+   ],
+   "naqqash": [
+    "Khudozhnik",
+    "Художник"
+   ],
+   "pardeh": [
+    "Impresario",
+    "Антрепренёр"
+   ],
+   "chapar": [
+    "Kurier",
+    "Курьер"
+   ],
+   "memar": [
+    "Arkhitektor",
+    "Архитектор"
+   ],
+   "mohtaseb": [
+    "Revizor",
+    "Ревизор"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Senate",
+    "Сенат"
+   ],
+   "treasury": [
+    "State Bank",
+    "Банк"
+   ],
+   "guild": [
+    "The Exchange",
+    "Биржа"
+   ]
+  },
+  "people": {
+   "me": [
+    "Alexei",
+    "Алексей"
+   ],
+   "partner": [
+    "Natalya",
+    "Наталья"
+   ]
+  }
+ },
+ {
+  "id": "frontier",
+  "name": "Frontier Town",
+  "region": "The Wild West",
+  "year": "1881",
+  "era": "Frontier",
+  "art": "Dime-novel cover",
+  "group": "The Americas",
+  "blurb": "A boomtown at the edge of the mesas: false-front saloons, a bank, a water tower, windmills, corrals and saguaro cactus.",
+  "credit": "After Charles M. Russell and the bird’s-eye town views of the 1880s",
+  "agents": {
+   "vazir": [
+    "Sheriff",
+    "Sheriff"
+   ],
+   "hakim": [
+    "The Judge",
+    "Judge"
+   ],
+   "mostowfi": [
+    "Banker",
+    "Banker"
+   ],
+   "rayzan": [
+    "Trail Boss",
+    "Trail Boss"
+   ],
+   "rahyab": [
+    "Scout",
+    "Scout"
+   ],
+   "mirza": [
+    "Editor",
+    "Editor"
+   ],
+   "naqqash": [
+    "Sign Painter",
+    "Sign Painter"
+   ],
+   "pardeh": [
+    "Showman",
+    "Showman"
+   ],
+   "chapar": [
+    "Rider",
+    "Rider"
+   ],
+   "memar": [
+    "Carpenter",
+    "Carpenter"
+   ],
+   "mohtaseb": [
+    "Marshal",
+    "Marshal"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "Courthouse",
+    "County Court"
+   ],
+   "treasury": [
+    "The Bank",
+    "Bank & Trust"
+   ],
+   "guild": [
+    "Grange Hall",
+    "The Grange"
+   ]
+  },
+  "people": {
+   "me": [
+    "Cody",
+    "Cody"
+   ],
+   "partner": [
+    "Rose",
+    "Rose"
+   ]
+  }
+ },
+ {
+  "id": "boston",
+  "name": "New England",
+  "region": "Colonial America",
+  "year": "1775",
+  "era": "Colonial",
+  "art": "Folk-art sampler",
+  "group": "The Americas",
+  "blurb": "A colonial town in autumn: clapboard houses, a brick state house, a white steeple, the Liberty Tree, a harbour of tall ships and maples on fire.",
+  "credit": "After Paul Revere’s view of Boston (1770)",
+  "agents": {
+   "vazir": [
+    "Selectman",
+    "Selectman"
+   ],
+   "hakim": [
+    "Inventor",
+    "Inventor"
+   ],
+   "mostowfi": [
+    "Purser",
+    "Purser"
+   ],
+   "rayzan": [
+    "Delegate",
+    "Delegate"
+   ],
+   "rahyab": [
+    "Surveyor",
+    "Surveyor"
+   ],
+   "mirza": [
+    "Printer",
+    "Printer"
+   ],
+   "naqqash": [
+    "Engraver",
+    "Engraver"
+   ],
+   "pardeh": [
+    "Town Crier",
+    "Crier"
+   ],
+   "chapar": [
+    "Post Rider",
+    "Post Rider"
+   ],
+   "memar": [
+    "Joiner",
+    "Joiner"
+   ],
+   "mohtaseb": [
+    "Magistrate",
+    "Magistrate"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "State House",
+    "The State House"
+   ],
+   "treasury": [
+    "Counting House",
+    "Counting House"
+   ],
+   "guild": [
+    "Meeting House",
+    "Meeting House"
+   ]
+  },
+  "people": {
+   "me": [
+    "Samuel",
+    "Samuel"
+   ],
+   "partner": [
+    "Abigail",
+    "Abigail"
+   ]
+  }
+ },
+ {
+  "id": "deco",
+  "name": "Manhattan",
+  "region": "Jazz Age America",
+  "year": "1931",
+  "era": "Art Deco",
+  "art": "Deco poster",
+  "group": "The Americas",
+  "blurb": "A Jazz Age skyline in black and gold: setback towers with sunburst crowns, theatre marquees, water tanks and a suspension bridge.",
+  "credit": "After Hugh Ferriss, The Metropolis of Tomorrow (1929)",
+  "agents": {
+   "vazir": [
+    "The Chief",
+    "Chief"
+   ],
+   "hakim": [
+    "The Brain",
+    "Brain"
+   ],
+   "mostowfi": [
+    "Bookkeeper",
+    "Books"
+   ],
+   "rayzan": [
+    "Ad Man",
+    "Ad Man"
+   ],
+   "rahyab": [
+    "Private Eye",
+    "P.I."
+   ],
+   "mirza": [
+    "Copywriter",
+    "Copy"
+   ],
+   "naqqash": [
+    "Animator",
+    "Toons"
+   ],
+   "pardeh": [
+    "Newsreel",
+    "Newsreel"
+   ],
+   "chapar": [
+    "Telegrapher",
+    "Wire"
+   ],
+   "memar": [
+    "Riveter",
+    "Riveter"
+   ],
+   "mohtaseb": [
+    "Inspector",
+    "Inspector"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "City Tower",
+    "City Tower"
+   ],
+   "treasury": [
+    "First Bank",
+    "First Bank"
+   ],
+   "guild": [
+    "Union Hall",
+    "Union Hall"
+   ]
+  },
+  "people": {
+   "me": [
+    "Jack",
+    "Jack"
+   ],
+   "partner": [
+    "Ruby",
+    "Ruby"
+   ]
+  }
+ },
+ {
+  "id": "tenochtitlan",
+  "name": "Tenochtitlan",
+  "region": "Aztec Empire",
+  "year": "1519",
+  "era": "Mexica",
+  "art": "Codex painting",
+  "group": "The Americas",
+  "blurb": "The city on the lake as a painted codex: white palaces, twin-temple pyramids, chinampa gardens and volcanoes in snow.",
+  "credit": "After the Codex Mendoza (c. 1541) and the Nuremberg map of 1524",
+  "agents": {
+   "vazir": [
+    "Cihuacoatl",
+    "Cihuācōātl"
+   ],
+   "hakim": [
+    "Tlamatini",
+    "Tlamatini"
+   ],
+   "mostowfi": [
+    "Calpixqui",
+    "Calpixqui"
+   ],
+   "rayzan": [
+    "Tlacateccatl",
+    "Tlacatēccatl"
+   ],
+   "rahyab": [
+    "Quimichin",
+    "Quimichin"
+   ],
+   "mirza": [
+    "Tlacuilo",
+    "Tlahcuilo"
+   ],
+   "naqqash": [
+    "Amanteca",
+    "Āmantēcah"
+   ],
+   "pardeh": [
+    "Cuicani",
+    "Cuīcani"
+   ],
+   "chapar": [
+    "Pochteca",
+    "Pōchtēcatl"
+   ],
+   "memar": [
+    "Calquetzani",
+    "Calquetzani"
+   ],
+   "mohtaseb": [
+    "Tequitlato",
+    "Tequitlahto"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "Templo Mayor",
+    "Huēyi Teōcalli"
+   ],
+   "treasury": [
+    "Petlacalco",
+    "Petlacalco"
+   ],
+   "guild": [
+    "House of Merchants",
+    "Pochtēcacalli"
+   ]
+  },
+  "people": {
+   "me": [
+    "Cuauhtli",
+    "Cuāuhtli"
+   ],
+   "partner": [
+    "Itzel",
+    "Itzel"
+   ]
+  }
+ },
+ {
+  "id": "oaxaca",
+  "name": "Oaxaca",
+  "region": "Mexico",
+  "year": "1901",
+  "era": "Día de Muertos",
+  "art": "Papel picado",
+  "group": "The Americas",
+  "blurb": "A Oaxacan town on the Day of the Dead: painted walls, tiled church domes, a plaza bandstand, marigold altars and paper banners.",
+  "credit": "After José Guadalupe Posada and Diego Rivera’s Day of the Dead (1924)",
+  "agents": {
+   "vazir": [
+    "Alcalde",
+    "Alcalde"
+   ],
+   "hakim": [
+    "Sabio",
+    "Sabio"
+   ],
+   "mostowfi": [
+    "Tesorero",
+    "Tesorero"
+   ],
+   "rayzan": [
+    "Capitán",
+    "Capitán"
+   ],
+   "rahyab": [
+    "Explorador",
+    "Explorador"
+   ],
+   "mirza": [
+    "Cronista",
+    "Cronista"
+   ],
+   "naqqash": [
+    "Pintor",
+    "Pintor"
+   ],
+   "pardeh": [
+    "Mariachi",
+    "Mariachi"
+   ],
+   "chapar": [
+    "Correo",
+    "Correo"
+   ],
+   "memar": [
+    "Alarife",
+    "Alarife"
+   ],
+   "mohtaseb": [
+    "Visitador",
+    "Visitador"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Cathedral",
+    "La Catedral"
+   ],
+   "treasury": [
+    "Casa de Moneda",
+    "Casa de Moneda"
+   ],
+   "guild": [
+    "El Gremio",
+    "El Gremio"
+   ]
+  },
+  "people": {
+   "me": [
+    "Mateo",
+    "Mateo"
+   ],
+   "partner": [
+    "Lupita",
+    "Lupita"
+   ]
+  }
+ },
+ {
+  "id": "bahia",
+  "name": "Salvador",
+  "region": "Colonial Brazil",
+  "year": "1750",
+  "era": "Baroque",
+  "art": "Azulejo tiles",
+  "group": "The Americas",
+  "blurb": "A baroque port in azulejo blue: pastel row houses, white churches with twin towers, cobbled hills, palms and a lighthouse.",
+  "credit": "After the azulejos of the São Francisco cloister, Salvador (c. 1750)",
+  "agents": {
+   "vazir": [
+    "Provedor",
+    "Provedor"
+   ],
+   "hakim": [
+    "Sábio",
+    "Sábio"
+   ],
+   "mostowfi": [
+    "Tesoureiro",
+    "Tesoureiro"
+   ],
+   "rayzan": [
+    "Capitão",
+    "Capitão"
+   ],
+   "rahyab": [
+    "Bandeirante",
+    "Bandeirante"
+   ],
+   "mirza": [
+    "Cronista",
+    "Cronista"
+   ],
+   "naqqash": [
+    "Azulejeiro",
+    "Azulejeiro"
+   ],
+   "pardeh": [
+    "Trovador",
+    "Trovador"
+   ],
+   "chapar": [
+    "Mascate",
+    "Mascate"
+   ],
+   "memar": [
+    "Mestre-de-obras",
+    "Mestre"
+   ],
+   "mohtaseb": [
+    "Ouvidor",
+    "Ouvidor"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Cathedral",
+    "A Sé"
+   ],
+   "treasury": [
+    "Casa da Moeda",
+    "Casa da Moeda"
+   ],
+   "guild": [
+    "Irmandade",
+    "Irmandade"
+   ]
+  },
+  "people": {
+   "me": [
+    "João",
+    "João"
+   ],
+   "partner": [
+    "Iara",
+    "Iara"
+   ]
+  }
+ },
+ {
+  "id": "brasilia",
+  "name": "Brasília",
+  "region": "Modern Brazil",
+  "year": "1960",
+  "era": "Modernism",
+  "art": "Modernist poster",
+  "group": "The Americas",
+  "blurb": "A modernist capital in white curves: buildings on pilotis, bowls and domes, water mirrors, wave pavements and the red-earth plateau.",
+  "credit": "After Athos Bulcão’s tiles and Lúcio Costa’s Plano Piloto (1957)",
+  "agents": {
+   "vazir": [
+    "Chefe",
+    "Chefe de Gabinete"
+   ],
+   "hakim": [
+    "Visionário",
+    "Visionário"
+   ],
+   "mostowfi": [
+    "Tesoureiro",
+    "Tesoureiro"
+   ],
+   "rayzan": [
+    "Estrategista",
+    "Estrategista"
+   ],
+   "rahyab": [
+    "Navegador",
+    "Navegador"
+   ],
+   "mirza": [
+    "Redator",
+    "Redator"
+   ],
+   "naqqash": [
+    "Designer",
+    "Designer"
+   ],
+   "pardeh": [
+    "Cineasta",
+    "Cineasta"
+   ],
+   "chapar": [
+    "Embaixador",
+    "Embaixador"
+   ],
+   "memar": [
+    "Arquiteto",
+    "Arquiteto"
+   ],
+   "mohtaseb": [
+    "Inspetor",
+    "Inspetor"
+   ]
+  },
+  "civic": {
+   "townhall": [
+    "The Congress",
+    "Congresso"
+   ],
+   "treasury": [
+    "The Treasury",
+    "Tesouro"
+   ],
+   "guild": [
+    "The Union",
+    "Sindicato"
+   ]
+  },
+  "people": {
+   "me": [
+    "Caio",
+    "Caio"
+   ],
+   "partner": [
+    "Bia",
+    "Bia"
+   ]
+  }
+ }
+]
