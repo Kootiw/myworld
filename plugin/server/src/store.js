@@ -4,9 +4,12 @@
  *
  * Writes take a lock (an atomic mkdir), re-read the file, change it and replace it with an atomic rename, so
  * concurrent sessions never lose each other's writes. Reads take no lock: a rename is all-or-nothing.
- * A copy of the previous file is kept as world.json.bak (refreshed at most every 6 hours).
+ * A copy of the previous file is kept as world.json.bak (refreshed at most every 6 hours). A file that cannot be
+ * read is never written over: the world goes on from the backup, and the damaged file is kept beside it as
+ * world.json.damaged-<time>, with a note in the Town Hall saying so.
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { CIVIC_HOUSES } from './court.js';
 import { nowIso, systemTimeZone } from './util.js';
@@ -60,21 +63,36 @@ export function freshState() {
   });
 }
 
-/** Fill in whatever an older or hand-edited file lacks. */
+/** The world file is there, but this process may not read it: most often a file copied in by another user (root, with docker cp). */
+function unreadable(file) {
+  let user = '';
+  try {
+    user = os.userInfo().username;
+  } catch {
+    /* no name for this user */
+  }
+  return `MyWorld cannot read ${file} (owner/permissions): it must belong to the user this server runs as${user ? ` (${user})` : ''}. With Docker: docker exec -u root <container> chown node:node ${file}`;
+}
+
+const isRecord = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+
+/** Fill in whatever an older or hand-edited file lacks, and drop what cannot be a record (a null in a list). */
 export function normalize(s) {
+  if (!isRecord(s)) throw new Error('not a world');
   s.version ??= SCHEMA_VERSION;
-  s.settings ??= {};
+  if (!isRecord(s.settings)) s.settings = {};
   s.settings.name ??= 'My World';
   s.settings.owner ??= '';
   s.settings.theme ??= 'isfahan';
   s.settings.currency ??= 'USD';
   s.settings.timezone ??= systemTimeZone();
   s.settings.auto_houses ??= true;
-  s.houses ??= {};
+  if (!isRecord(s.houses)) s.houses = {};
+  for (const [id, h] of Object.entries(s.houses)) if (!isRecord(h)) delete s.houses[id];
   for (const c of CIVIC_HOUSES) if (!s.houses[c.id]) s.houses[c.id] = newHouse(c);
-  for (const k of ['links', 'events', 'jobs', 'proposals', 'quests', 'goals', 'leads']) if (!Array.isArray(s[k])) s[k] = [];
-  for (const k of ['agents', 'fuel', 'sessions']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
-  s.seq ??= {};
+  for (const k of ['links', 'events', 'jobs', 'proposals', 'quests', 'goals', 'leads']) s[k] = Array.isArray(s[k]) ? s[k].filter(isRecord) : [];
+  for (const k of ['agents', 'fuel', 'sessions']) if (!isRecord(s[k])) s[k] = {};
+  if (!isRecord(s.seq)) s.seq = {};
   for (const [k, list] of [['event', s.events], ['job', s.jobs], ['proposal', s.proposals], ['quest', s.quests], ['goal', s.goals], ['lead', s.leads]]) {
     const top = list.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0);
     s.seq[k] = Math.max(Number(s.seq[k]) || 0, top);
@@ -96,24 +114,32 @@ export class Store {
 
   /** The current world, read fresh from disk. A missing file is a new, empty world. */
   load() {
+    return this.#loadState().state;
+  }
+
+  /** { state, damaged }: damaged when world.json could not be read and its backup stands in for it. */
+  #loadState() {
     let raw;
     try {
       raw = fs.readFileSync(this.file, 'utf8');
     } catch (e) {
-      if (e.code === 'ENOENT') return freshState();
+      if (e.code === 'ENOENT') return { state: freshState(), damaged: false };
+      if (e.code === 'EACCES' || e.code === 'EPERM') throw new Error(unreadable(this.file)); // not damaged: never set aside
       throw e;
     }
     try {
-      return normalize(JSON.parse(raw));
+      return { state: normalize(JSON.parse(raw)), damaged: false };
     } catch {
-      // A damaged file: fall back to the last backup rather than starting over, and never overwrite it silently.
+      // A damaged file: fall back to the last backup rather than starting over. The next write keeps the damaged
+      // file under another name before it saves (see #setAside), so nothing in it is lost.
+      let state;
       try {
-        const s = normalize(JSON.parse(fs.readFileSync(this.file + '.bak', 'utf8')));
-        process.stderr.write(`[myworld] ${this.file} could not be read; using ${this.file}.bak\n`);
-        return s;
+        state = normalize(JSON.parse(fs.readFileSync(this.file + '.bak', 'utf8')));
       } catch {
         throw new Error(`The world file ${this.file} is damaged and has no readable backup. Move it aside to start a new world.`);
       }
+      process.stderr.write(`[myworld] ${this.file} could not be read; using ${this.file}.bak\n`);
+      return { state, damaged: true };
     }
   }
 
@@ -126,7 +152,8 @@ export class Store {
     fs.mkdirSync(this.dir, { recursive: true, mode: 0o700 });
     this.#acquire();
     try {
-      const state = this.load();
+      const { state, damaged } = this.#loadState();
+      if (damaged) this.#setAside(state);
       const out = fn(state);
       state.rev = (Number(state.rev) || 0) + 1;
       state.updated = nowIso();
@@ -141,6 +168,33 @@ export class Store {
     } finally {
       this.#release();
     }
+  }
+
+  /**
+   * world.json could not be read and the backup stands in for it: keep the damaged file under its own name, so the
+   * save that follows does not replace it, and leave a note in the Town Hall. Runs under the lock.
+   */
+  #setAside(state) {
+    let since = '';
+    try {
+      since = ` of ${fs.statSync(this.file + '.bak').mtime.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+    } catch {
+      /* the backup's time is a courtesy */
+    }
+    const name = `world.json.damaged-${new Date().toISOString().replace(/[:.]/g, '-')}`;
+    // A copy, not a rename: readers keep seeing a world.json until the save replaces it in one step.
+    fs.copyFileSync(this.file, path.join(this.dir, name), fs.constants.COPYFILE_EXCL);
+    process.stderr.write(`[myworld] kept the damaged world file as ${path.join(this.dir, name)}; the world goes on from the backup${since}\n`);
+    state.seq.event = (Number(state.seq.event) || 0) + 1;
+    state.events.push({
+      id: state.seq.event,
+      at: nowIso(),
+      house: 'townhall',
+      kind: 'note',
+      title: 'The world file was damaged, so the world went on from its backup',
+      body: `MyWorld could not read world.json, so it went on from the backup${since}. The damaged file is kept as ${name} in ${this.dir}: anything changed after the backup is in that file, for you to fix and copy back.`,
+      source: 'myworld',
+    });
   }
 
   #save(state) {
