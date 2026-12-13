@@ -1,0 +1,22 @@
+{
+  "name": "myworld",
+  "version": "0.1.0",
+  "description": "Every Claude chat and project in one world: an MCP server, a court of AI agents and a 3D town in 19 civilisations.",
+  "private": true,
+  "bin": {
+    "myworld": "plugin/server/bin/myworld.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "npm --prefix plugin/server test",
+    "build": "node scripts/build-view.mjs && node scripts/build-agents.mjs",
+    "check": "node scripts/build-view.mjs --check && claude plugin validate ./plugin"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kootiw/myworld.git"
+  },
+  "homepage": "https://myworld.sidraw.com"
+}

@@ -1,0 +1,28 @@
+{
+  "description": "MyWorld: every Claude Code session joins your world. SessionStart finds the house for this project (and quietly tells Claude about it); Stop keeps one line per session in that house, in the background.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/server/bin/myworld.js\" hook session-start",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/server/bin/myworld.js\" hook stop",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

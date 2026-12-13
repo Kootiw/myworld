@@ -1,0 +1,16 @@
+{
+  "name": "myworld-server",
+  "version": "0.1.0",
+  "description": "MyWorld: every Claude chat and project in one world. The MCP server, the hooks and the world view behind the MyWorld plugin.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "myworld": "bin/myworld.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

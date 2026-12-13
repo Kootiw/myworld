@@ -1,0 +1,20 @@
+{
+  "name": "myworld",
+  "owner": {
+    "name": "Sidraw",
+    "url": "https://sidraw.com"
+  },
+  "metadata": {
+    "description": "MyWorld by Sidraw: every Claude chat and project in one world, with a court of AI courtiers."
+  },
+  "plugins": [
+    {
+      "name": "myworld",
+      "source": "./plugin",
+      "description": "Every Claude chat and project in one world: houses for your ventures in a 3D town, a court of eleven AI courtiers on a shared job board, and an MCP server every session reports into.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "homepage": "https://myworld.sidraw.com"
+    }
+  ]
+}

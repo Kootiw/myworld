@@ -1,0 +1,30 @@
+{
+  "name": "myworld",
+  "displayName": "MyWorld",
+  "version": "0.1.0",
+  "description": "Every Claude chat and project in one world: your ventures become houses in a 3D town painted in a civilisation you choose, a court of eleven AI courtiers works a shared job board, and every session reports into it.",
+  "author": {
+    "name": "Sidraw",
+    "url": "https://sidraw.com"
+  },
+  "homepage": "https://myworld.sidraw.com",
+  "repository": "https://github.com/Kootiw/myworld",
+  "keywords": ["mcp", "agents", "projects", "world", "job-board", "productivity", "3d"],
+  "userConfig": {
+    "world_url": {
+      "type": "string",
+      "title": "Hosted world address (optional)",
+      "description": "Leave empty to keep your world on this computer (~/.myworld). To share one world with claude.ai and your other computers, run `myworld serve` on a server and put its address here, e.g. https://world.example.com.",
+      "required": false,
+      "default": ""
+    },
+    "world_token": {
+      "type": "string",
+      "title": "Hosted world token (optional)",
+      "description": "The token that `myworld token` prints on the server. Only needed with a hosted world address.",
+      "required": false,
+      "sensitive": true,
+      "default": ""
+    }
+  }
+}
