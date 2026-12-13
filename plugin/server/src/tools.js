@@ -338,6 +338,26 @@ export const TOOLS = [
       throw new ToolError('The world view is not available from this server.');
     },
   },
+  {
+    name: 'world_import',
+    title: 'Bring in past chats',
+    description:
+      "Bring the user's past chats into the world from this computer. from claude-code: every past Claude Code session here. from claude-ai: a claude.ai data export the user downloaded (claude.ai → Settings → Privacy → Export data), given by its path. Projects become or join houses, and each chat becomes one line in its house. Safe to run again; dry_run only counts.",
+    inputSchema: obj(
+      {
+        from: E(['claude-code', 'claude-ai'], 'Where the chats come from'),
+        path: S('For claude-ai: the export on this computer (the .zip, its unzipped folder, or conversations.json)'),
+        since: S('Only chats from this day on (YYYY-MM-DD)'),
+        dry_run: B('Only count what would be added'),
+      },
+      ['from'],
+    ),
+    local: true, // answered by the Claude Code plugin's own server, on the computer that has the files (stdio.js)
+    onlyLocal: true, // so a hosted world, where the files are not, does not offer it
+    run() {
+      throw new ToolError('Past chats are read on the computer that has them: use /myworld:world import in Claude Code with the MyWorld plugin, or the myworld import command there.');
+    },
+  },
 
   // ----------------------------------------------------------------- houses
   {
@@ -1206,8 +1226,9 @@ export const TOOLS = [
 
 export const TOOL_MAP = new Map(TOOLS.map((t) => [t.name, t]));
 
-export function listTools() {
-  return TOOLS.filter((t) => !t.hidden).map((t) => ({
+/** The tools a client is offered. A tool marked onlyLocal is offered only where the calling process answers it (`answered`). */
+export function listTools({ answered = [] } = {}) {
+  return TOOLS.filter((t) => !t.hidden && (!t.onlyLocal || answered.includes(t.name))).map((t) => ({
     name: t.name,
     title: t.title,
     description: t.description,

@@ -32,7 +32,7 @@ export const asError = (message) => ({ content: [{ type: 'text', text: message }
  */
 export function storeBackend(store, { source = '', local = {} } = {}) {
   return {
-    listTools: () => listTools(),
+    listTools: () => listTools({ answered: Object.keys(local) }),
     async callTool(name, args) {
       try {
         if (local[name]) return asResult(await local[name](args || {}));

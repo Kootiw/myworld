@@ -18,18 +18,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { openWorld } from '../src/world.js';
 import { Store } from '../src/store.js';
-import { worldHome, readConfig, writeConfig, normalizeMcpUrl, serverToken, remoteTarget } from '../src/config.js';
+import { worldHome, readConfig, writeConfig, normalizeMcpUrl, serverToken, remoteTarget, isPlainHttp, plainHttpWarning } from '../src/config.js';
 import { VERSION } from '../src/version.js';
+import { printable } from '../src/util.js';
 
 const argv = process.argv.slice(2);
 const flags = {};
 const pos = [];
+const SWITCHES = new Set(['insecure', 'dry-run', 'rotate', 'remove']); // flags that never take the next word as their value
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a.startsWith('--')) {
     const [k, v] = a.slice(2).split('=', 2);
     if (v !== undefined) flags[k] = v;
-    else if (argv[i + 1] !== undefined && !argv[i + 1].startsWith('--')) flags[k] = argv[++i];
+    else if (!SWITCHES.has(k) && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--')) flags[k] = argv[++i];
     else flags[k] = true;
   } else pos.push(a);
 }
@@ -37,10 +39,18 @@ const cmd = pos[0] || (process.stdin.isTTY ? 'help' : 'mcp');
 process.stdout.on('error', (e) => {
   if (e.code === 'EPIPE') process.exit(0); // the reader went away (myworld status | head)
 });
-const say = (s = '') => process.stdout.write(s + '\n');
+// Text from a world (a hosted one, imported chats) can hold terminal escape codes: print it without them.
+const say = (s = '') => process.stdout.write(printable(s) + '\n');
 const fail = (s) => {
-  process.stderr.write(`myworld: ${s}\n`);
+  process.stderr.write(`myworld: ${printable(s)}\n`);
   process.exit(1);
+};
+const warn = (s) => process.stderr.write(`myworld: warning: ${printable(s)}\n`);
+/** The world a command works on; each run says so when it is reached over plain http. */
+const world = () => {
+  const w = openWorld();
+  if (w.remote && w.remote.insecure) warn(plainHttpWarning(w.remote.url));
+  return w;
 };
 
 const HELP = `MyWorld ${VERSION}: every Claude chat and project in one world.
@@ -54,6 +64,7 @@ const HELP = `MyWorld ${VERSION}: every Claude chat and project in one world.
                                        --port 4319  --host 127.0.0.1  --public-url https://world.example.com
   myworld token [--rotate]           the hosted world's secret and how to connect to it
   myworld connect <url> --token T    use a hosted world from this computer (myworld disconnect to stop)
+                                       --insecure  allow plain http to a server on your own network
   myworld backup [file]              copy the world file
   myworld mcp                        the MCP server on stdio (the plugin runs this)
 
@@ -87,7 +98,7 @@ async function main() {
     }
 
     case 'status': {
-      const w = openWorld();
+      const w = world();
       const o = await w.call('world_overview');
       say(`${o.world.name} · painted as ${o.world.painted_as}`);
       say(`Lives in: ${w.where}`);
@@ -98,12 +109,14 @@ async function main() {
     }
 
     case 'open': {
-      const { openBrowser } = await import('../src/open.js');
-      const w = openWorld();
+      const { openBrowser, worldViewLink } = await import('../src/open.js');
+      const w = world();
       if (w.remote) {
         const out = await w.call('world_open', { open: false });
-        const opened = openBrowser(out.url);
-        say(opened ? `Opened ${out.url}` : `Open this link (it works once, within 10 minutes):\n${out.url}`);
+        const { link, error } = worldViewLink(out && out.url, w.remote.url);
+        if (error) fail(error);
+        const opened = openBrowser(link);
+        say(opened ? `Opened ${link}` : `Open this link (it works once, within 10 minutes):\n${link}`);
         return;
       }
       const crypto = await import('node:crypto');
@@ -156,12 +169,17 @@ async function main() {
 
     case 'connect': {
       const url = pos[1];
-      if (!url) fail('usage: myworld connect <url> --token <token>');
+      if (!url) fail('usage: myworld connect <url> --token <token> [--insecure]');
       let target;
       try {
-        target = { url: normalizeMcpUrl(url), token: typeof flags.token === 'string' ? flags.token : '' };
-      } catch {
-        fail(`"${url}" is not a URL`);
+        target = { url: normalizeMcpUrl(url, flags.insecure === true ? { allowHttp: true } : {}), token: typeof flags.token === 'string' ? flags.token : '' };
+      } catch (e) {
+        fail(`"${url}" cannot be used: ${e.message}`);
+      }
+      // Plain http to another computer only on the user's word; it is kept with the address, and every run warns.
+      if (isPlainHttp(target.url)) {
+        warn(plainHttpWarning(target.url));
+        target.insecure = true;
       }
       const { forward } = await import('../src/remote.js');
       const res = await forward(target, { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'myworld-cli', version: VERSION } } });
@@ -188,29 +206,19 @@ async function main() {
       if (flags['claude-project']) args.claude_project = String(flags['claude-project']);
       if (!args.path && !args.repo && !args.claude_project) args.path = process.cwd();
       if (flags.remove) args.remove = true;
-      const out = await openWorld().call('house_link', args);
+      const out = await world().call('house_link', args);
       say(out.done && out.done.length ? out.done.join('\n') : 'Nothing changed.');
       return;
     }
 
     case 'import': {
       const what = pos[1];
-      const { collectClaudeCode, collectClaudeAi, claudeDir } = await import('../src/importers.js');
-      let batch;
-      if (what === 'claude-code') batch = collectClaudeCode({ dir: flags.dir ? String(flags.dir) : claudeDir(), since: flags.since });
-      else if (what === 'claude-ai' || what === 'claude.ai') {
-        if (!pos[2]) fail('usage: myworld import claude-ai <export.zip | folder | conversations.json>');
-        batch = collectClaudeAi(path.resolve(pos[2]), { since: flags.since });
-      } else fail('usage: myworld import claude-code | claude-ai <export>');
-      const w = openWorld();
-      const total = { houses_created: [], chats_added: 0, already_there: 0 };
-      for (let i = 0; i < Math.max(1, batch.sessions.length); i += 400) {
-        const out = await w.call('_import_batch', { origin: batch.origin, dry_run: !!flags['dry-run'], projects: batch.projects, sessions: batch.sessions.slice(i, i + 400) });
-        for (const h of out.houses_created) if (!total.houses_created.includes(h)) total.houses_created.push(h);
-        total.chats_added += out.chats_added;
-        total.already_there += out.already_there;
-        if (flags['dry-run']) break;
-      }
+      const { collect, sendBatch } = await import('../src/importers.js');
+      if (what !== 'claude-code' && what !== 'claude-ai' && what !== 'claude.ai') fail('usage: myworld import claude-code | claude-ai <export>');
+      if (what !== 'claude-code' && !pos[2]) fail('usage: myworld import claude-ai <export.zip | folder | conversations.json>');
+      const batch = collect(what, { file: pos[2], since: typeof flags.since === 'string' ? flags.since : undefined, dir: typeof flags.dir === 'string' ? flags.dir : undefined });
+      const w = world();
+      const total = await sendBatch((part) => w.call('_import_batch', part), batch, { dryRun: !!flags['dry-run'] });
       say(`${flags['dry-run'] ? 'Dry run: would add' : 'Added'} ${total.chats_added} chats from ${batch.scanned} ${batch.origin === 'claude.ai' ? 'conversations' : 'transcripts'} (${total.already_there} already there).`);
       if (total.houses_created.length) say(`New houses: ${total.houses_created.join(', ')}`);
       say(`Projects found: ${batch.projects.length}. Run "myworld status" to see the world.`);

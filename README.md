@@ -118,6 +118,8 @@ That prints what you need for each client:
 - **Any other MCP client**: `https://world.example.com/mcp` with the header `Authorization: Bearer <token>`.
 - **The 3D town**: open `https://world.example.com/?key=<token>` once. A cookie keeps you signed in for 30 days.
 
+Clients reach a hosted world over `https://`. An address typed without one gets it. Plain `http://` works only for this computer (`localhost`, `127.0.0.1`). For a server on your own network without HTTPS, run `myworld connect http://<address>:4319 --token <token> --insecure` once on each computer. The plugin then accepts that address too, and the `myworld` command warns each time that the token and your chats cross the network unencrypted.
+
 To move your local world to the server, copy `~/.myworld/world.json` into the server's data folder before you start it. `myworld token --rotate` changes the token.
 
 ## The `myworld` command
@@ -133,7 +135,7 @@ The plugin runs it for you, but you can use it directly: `node plugin/server/bin
 | `myworld link <house> --path DIR` | Send a folder's sessions to a house (also `--repo owner/name`, `--claude-project NAME`) |
 | `myworld serve` | Host the world (`--port`, `--host`, `--public-url`) |
 | `myworld token [--rotate]` | The hosted world's token and how to connect to it |
-| `myworld connect <url> --token T` | Use a hosted world from this computer (`myworld disconnect` to stop) |
+| `myworld connect <url> --token T` | Use a hosted world from this computer (`--insecure` for plain http on your own network; `myworld disconnect` to stop) |
 | `myworld backup [file]` | Copy the world file |
 
 ## Privacy

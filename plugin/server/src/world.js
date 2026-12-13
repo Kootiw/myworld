@@ -10,8 +10,9 @@ export function openWorld({ local = false } = {}) {
   return {
     remote,
     store,
-    where: remote ? remote.url.replace(/\/mcp\/.*$/, '/mcp/…') : store.file,
+    where: !remote ? store.file : remote.url ? remote.url.replace(/\/mcp\/.*$/, '/mcp/…') : 'a hosted world whose address cannot be used',
     async call(name, args = {}, source = 'cli') {
+      if (remote && remote.error) throw new Error(remote.error);
       if (remote) return callRemoteTool(remote, name, args);
       const out = runTool(store, name, args, { source });
       if (out === undefined) throw new Error(`Unknown tool: ${name}`);

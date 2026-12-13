@@ -14,7 +14,7 @@ import path from 'node:path';
 import { summarize } from './transcript.js';
 import { gitRoot, originRepo } from './git.js';
 import { readZip } from './zip.js';
-import { clip, timeOf } from './util.js';
+import { clip, timeOf, ToolError } from './util.js';
 
 export const claudeDir = () => path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'projects');
 
@@ -137,4 +137,40 @@ export function collectClaudeAi(source, { since } = {}) {
     });
   }
   return { origin: 'claude.ai', scanned: conversations.length, projects, sessions };
+}
+
+/**
+ * Collects past chats on this computer: `from` is 'claude-code' (the Claude Code folder) or 'claude-ai'
+ * (the export at `file`: a .zip, its folder, or conversations.json; ~ is the home folder). Mistakes come back as ToolError.
+ */
+export function collect(from, { file, since, dir } = {}) {
+  const when = typeof since === 'string' && since.trim() ? since.trim() : undefined;
+  if (from === 'claude-code') {
+    const where = dir || claudeDir();
+    if (!fs.existsSync(where)) throw new ToolError(`There are no Claude Code sessions on this computer yet (no ${where}).`);
+    return collectClaudeCode({ dir: where, since: when });
+  }
+  if (from !== 'claude-ai' && from !== 'claude.ai') throw new ToolError('from must be claude-code or claude-ai.');
+  if (typeof file !== 'string' || !file.trim()) throw new ToolError('Give the path of the claude.ai export: the .zip the user downloaded, its unzipped folder, or conversations.json.');
+  const where = path.resolve(file.trim().replace(/^~(?=$|[\\/])/, os.homedir()));
+  if (!fs.existsSync(where)) throw new ToolError(`There is no file or folder at ${where}.`);
+  try {
+    return collectClaudeAi(where, { since: when });
+  } catch {
+    // Not the parser's message: it can quote the start of the file.
+    throw new ToolError(`${where} is not a claude.ai export (the .zip from claude.ai → Settings → Privacy → Export data, its unzipped folder, or conversations.json).`);
+  }
+}
+
+/** Sends collected chats to a world, 400 sessions at a time (`send` runs _import_batch there), and adds up what happened. */
+export async function sendBatch(send, batch, { dryRun = false } = {}) {
+  const total = { houses_created: [], chats_added: 0, already_there: 0 };
+  for (let i = 0; i < Math.max(1, batch.sessions.length); i += 400) {
+    const out = await send({ origin: batch.origin, dry_run: dryRun, projects: batch.projects, sessions: batch.sessions.slice(i, i + 400) });
+    for (const h of out.houses_created) if (!total.houses_created.includes(h)) total.houses_created.push(h);
+    total.chats_added += out.chats_added;
+    total.already_there += out.already_there;
+    if (dryRun) break;
+  }
+  return total;
 }

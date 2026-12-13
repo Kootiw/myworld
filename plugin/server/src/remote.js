@@ -61,13 +61,17 @@ export function remoteBackend(target, { local = {} } = {}) {
     /** The hosted world's tools; this version's own list when it cannot be reached (calls then explain why). */
     async listTools() {
       if (tools) return tools;
+      const mine = localTools({ answered: Object.keys(local) });
       try {
         const res = await forward(target, { jsonrpc: '2.0', id: 'tools', method: 'tools/list', params: {} }, { timeoutMs: 8000 });
-        if (res && res.result && Array.isArray(res.result.tools)) tools = res.result.tools;
+        if (res && res.result && Array.isArray(res.result.tools)) {
+          // The tools answered here (world_import) are offered even when the hosted world does not list them.
+          tools = [...res.result.tools, ...mine.filter((t) => local[t.name] && !res.result.tools.some((x) => x && x.name === t.name))];
+        }
       } catch (e) {
         process.stderr.write(`[myworld] ${e.message}\n`);
       }
-      return tools || localTools();
+      return tools || mine;
     },
     async callTool(name, args) {
       try {
