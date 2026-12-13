@@ -15,6 +15,9 @@ before(async () => {
 });
 after(() => srv && srv.close());
 
+/** Where a login page sends the browser next (it moves on by itself, see onView in http.js). */
+const nextStop = (html) => JSON.parse(/location\.replace\(("[^"]*")\)/.exec(html)[1]);
+
 const rpc = (body, headers = {}, path = '/mcp') =>
   fetch(srv.base + path, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers }, body: JSON.stringify(body) });
 
@@ -42,9 +45,11 @@ test('the view opens with a one-time ticket, then a cookie; its buttons need the
   assert.equal((await fetch(srv.base + '/api/world')).status, 401);
   const url = srv.issueTicket();
   const first = await fetch(url, { redirect: 'manual' });
-  assert.equal(first.status, 303);
+  assert.equal(first.status, 200);
   const cookie = first.headers.get('set-cookie').split(';')[0];
   assert.match(first.headers.get('set-cookie'), /HttpOnly/);
+  assert.match(first.headers.get('set-cookie'), /SameSite=Strict/);
+  assert.equal(nextStop(await first.text()), '/');
   assert.equal((await fetch(url, { redirect: 'manual' })).status, 401, 'a ticket works once');
 
   const page = await fetch(srv.base + '/', { headers: { cookie } });
@@ -71,10 +76,25 @@ test('the view opens with a one-time ticket, then a cookie; its buttons need the
   assert.equal(w.state().quests.find((x) => x.id === q.id).status, 'dropped');
 });
 
+test('a login link also works when clicked on another site (claude.ai, a mail): no redirect, the page moves on itself', async () => {
+  // A SameSite=Strict cookie set on a 303 is not sent with the redirected request of a navigation that began on
+  // another site, so the view stayed locked. The login answers with a page of its own that sets the cookie and then
+  // moves on from this origin, so the next request is same-site and carries the cookie.
+  const r = await fetch(srv.issueTicket(), { redirect: 'manual', headers: { 'sec-fetch-site': 'cross-site' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('location'), null, 'not a redirect');
+  assert.match(r.headers.get('content-type'), /text\/html/);
+  assert.match(r.headers.get('content-security-policy'), /script-src 'nonce-[^']+'/);
+  assert.equal(r.headers.get('referrer-policy'), 'no-referrer', 'the ticket does not leak to other sites');
+  const html = await r.text();
+  assert.equal(nextStop(html), '/');
+  assert.match(html, /<a href="\/">/, 'a plain link too, for a browser without scripts');
+});
+
 test('?key= opens the view and a world picked there is kept', async () => {
   const r = await fetch(`${srv.base}/?key=${TOKEN}&w=edo`, { redirect: 'manual' });
-  assert.equal(r.status, 303);
-  assert.equal(r.headers.get('location'), '/?w=edo');
+  assert.equal(r.status, 200);
+  assert.equal(nextStop(await r.text()), '/?w=edo');
   const cookie = r.headers.get('set-cookie').split(';')[0];
   assert.equal((await fetch(`${srv.base}/?w=edo`, { headers: { cookie } })).status, 200);
   assert.equal(w.state().settings.theme, 'edo');

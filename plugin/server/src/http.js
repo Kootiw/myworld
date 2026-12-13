@@ -118,15 +118,25 @@ export function startServer({ store, host = '127.0.0.1', port = 4319, token, mcp
     return h.toLowerCase().startsWith('bearer ') ? h.slice(7).trim() : '';
   };
 
+  /**
+   * Log the view in: set its cookie, then move on to `location` from a page of this origin. Not a redirect: a
+   * SameSite=Strict cookie set on a 303 is not sent with the redirected request of a navigation that began on
+   * another site (a link clicked in claude.ai or a mail), so the view stayed locked. A navigation this page starts
+   * is same-site, so it carries the cookie.
+   */
   function setViewCookie(req, res, location) {
     const secure = base.startsWith('https://') || req.headers['x-forwarded-proto'] === 'https';
-    res.writeHead(303, {
+    const nonce = crypto.randomBytes(16).toString('base64');
+    res.writeHead(200, {
       ...BASE_HEADERS,
-      location,
+      'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
       'set-cookie': `${COOKIE}=${viewKey}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${30 * 86400}${secure ? '; Secure' : ''}`,
+      'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
     });
-    res.end();
+    res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyWorld</title>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:#0c1838;color:#f6efe0}a{color:inherit}</style></head>
+<body><main><p>Opening your world… <a href="${esc(location)}">Continue</a></p></main><script nonce="${nonce}">location.replace(${scriptJson(location)});</script></body></html>`);
   }
 
   async function onMcp(req, res, pathSecret) {
