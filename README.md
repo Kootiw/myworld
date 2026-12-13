@@ -90,10 +90,10 @@ docker build -t myworld https://github.com/Kootiw/myworld.git
 ```
 
 ```bash
-docker run -d --name myworld -p 4319:4319 -v myworld:/data -e MYWORLD_PUBLIC_URL=https://world.example.com myworld
+docker run -d --name myworld -p 127.0.0.1:4319:4319 -v myworld:/data -e MYWORLD_PUBLIC_URL=https://world.example.com myworld
 ```
 
-Put it behind HTTPS. With [Caddy](https://caddyserver.com), for example:
+`127.0.0.1:` keeps the server's plain-http port on that machine, so the only way in from outside is the HTTPS in front of it. Put it behind HTTPS. With [Caddy](https://caddyserver.com) on the same machine, for example:
 
 ```bash
 caddy reverse-proxy --from world.example.com --to localhost:4319
@@ -120,7 +120,17 @@ That prints what you need for each client:
 
 Clients reach a hosted world over `https://`. An address typed without one gets it. Plain `http://` works only for this computer (`localhost`, `127.0.0.1`). For a server on your own network without HTTPS, run `myworld connect http://<address>:4319 --token <token> --insecure` once on each computer. The plugin then accepts that address too, and the `myworld` command warns each time that the token and your chats cross the network unencrypted.
 
-To move your local world to the server, copy `~/.myworld/world.json` into the server's data folder before you start it. `myworld token --rotate` changes the token.
+To move your local world to the server, copy `~/.myworld/world.json` into the server's world folder (its `~/.myworld`, or `MYWORLD_HOME`) while the server is stopped. With Docker, copy it into the container, then give it to the user the server runs as:
+
+```bash
+docker cp ~/.myworld/world.json myworld:/data/world.json
+```
+
+```bash
+docker exec -u root myworld chown node:node /data/world.json
+```
+
+`myworld token --rotate` changes the token.
 
 ## The `myworld` command
 
