@@ -4,23 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Store } from '../src/store.js';
 import { collectClaudeAi, collectClaudeCode } from '../src/importers.js';
-import { cli, git, tempDir, writeZip } from './helpers.js';
-
-const line = (o) => JSON.stringify(o) + '\n';
-
-function transcript(file, { sessionId, cwd, prompts }) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  let t = Date.parse('2026-05-01T09:00:00Z');
-  let out = line({ type: 'summary', summary: 'x' });
-  out += line({ type: 'user', isMeta: true, sessionId, cwd, timestamp: new Date(t).toISOString(), message: { role: 'user', content: '<local-command-caveat>Caveat: meta</local-command-caveat>' } });
-  for (const p of prompts) {
-    t += 60000;
-    out += line({ type: 'user', sessionId, cwd, gitBranch: 'main', timestamp: new Date(t).toISOString(), message: { role: 'user', content: p } });
-    out += line({ type: 'assistant', sessionId, cwd, timestamp: new Date(t + 1000).toISOString(), message: { role: 'assistant', content: [{ type: 'text', text: 'ok' }] } });
-    out += line({ type: 'user', sessionId, cwd, timestamp: new Date(t + 2000).toISOString(), message: { role: 'user', content: [{ type: 'tool_result', content: 'output' }] } });
-  }
-  fs.writeFileSync(file, out);
-}
+import { cli, git, tempDir, writeZip, transcript } from './helpers.js';
 
 test('past Claude Code sessions are read from the transcripts, grouped by project', () => {
   const base = tempDir();
